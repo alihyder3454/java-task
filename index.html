@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array and Data Analysis - Dark Mode</title>
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Configure Tailwind to use the Inter font and dark theme colors
+        tailwind.config = {
+            darkMode: 'class', // Enable dark mode utility
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Vibrant colors for the dark theme
+                        'primary': '#a78bfa', // Light purple
+                        'secondary': '#c4b5fd', // Lighter purple
+                        'dark-bg': '#0a0a0a', // Almost black
+                        'card-bg': '#1f2937', // Dark slate gray
+                        'content-bg': '#374151', // Slightly lighter dark gray
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Apply the dark background to the body */
+        body {
+            background-color: #0a0a0a; /* Custom dark-bg color */
+        }
+        /* Custom scrollbar for aesthetics */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: #a78bfa; /* Primary color scrollbar */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8 font-sans text-gray-100 flex flex-col">
+
+    <div class="max-w-4xl mx-auto flex-grow w-full">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
+                Data Analysis Dashboard
+            </h1>
+            <p class="text-lg text-gray-400">
+                Implementation of four core data tasks using JavaScript in a sleek dark theme.
+            </p>
+        </header>
+
+        <!-- Control Panel: Buttons to run tasks separately -->
+        <div id="controls" class="mb-8 p-4 bg-card-bg rounded-xl shadow-2xl shadow-black/50 flex flex-wrap justify-center gap-3 sm:gap-4 border border-gray-700">
+            <button onclick="runAnalysis(1)" class="px-4 py-2 rounded-full text-sm font-semibold text-gray-900 bg-primary hover:bg-secondary transition duration-150 shadow-md flex-grow sm:flex-grow-0 hover:scale-[1.03]">Task 1: Even Numbers</button>
+            <button onclick="runAnalysis(2)" class="px-4 py-2 rounded-full text-sm font-semibold text-gray-900 bg-primary hover:bg-secondary transition duration-150 shadow-md flex-grow sm:flex-grow-0 hover:scale-[1.03]">Task 2: Duplicates</button>
+            <button onclick="runAnalysis(3)" class="px-4 py-2 rounded-full text-sm font-semibold text-gray-900 bg-primary hover:bg-secondary transition duration-150 shadow-md flex-grow sm:flex-grow-0 hover:scale-[1.03]">Task 3: 5-Star Count</button>
+            <button onclick="runAnalysis(4)" class="px-4 py-2 rounded-full text-sm font-semibold text-gray-900 bg-primary hover:bg-secondary transition duration-150 shadow-md flex-grow sm:flex-grow-0 hover:scale-[1.03]">Task 4: Check Fever</button>
+            <button onclick="runAnalysis('all')" class="px-4 py-2 rounded-full text-sm font-semibold text-white bg-gray-600 hover:bg-gray-500 transition duration-150 shadow-md flex-grow sm:flex-grow-0 hover:scale-[1.03]">Run All Tasks</button>
+            
+            <!-- NEW BUTTONS ADDED HERE -->
+            <button onclick="showContact()" class="px-4 py-2 rounded-full text-sm font-semibold text-gray-900 bg-green-500 hover:bg-green-400 transition duration-150 shadow-md flex-grow sm:flex-grow-0 hover:scale-[1.03]">Developer Contact</button>
+            <button onclick="downloadHtml()" class="px-4 py-2 rounded-full text-sm font-semibold text-gray-900 bg-teal-500 hover:bg-teal-400 transition duration-150 shadow-md flex-grow sm:flex-grow-0 hover:scale-[1.03]">Download HTML</button>
+        </div>
+        
+        <!-- Notification Box (Custom Alert) - Fixed position for custom UI -->
+        <div id="notification-box" class="fixed top-5 right-5 z-50 p-4 rounded-lg shadow-2xl bg-primary text-gray-900 font-semibold transition-all duration-300 opacity-0 transform translate-y-[-100%]" style="min-width: 250px;">
+            <!-- Message will be inserted here -->
+        </div>
+
+        <div id="results-container" class="space-y-8 pb-10">
+            <!-- Initial content will be the result of Task 1 -->
+        </div>
+
+    </div>
+
+    <!-- Footer Section: Enhanced UI -->
+    <footer class="mt-auto py-6 border-t border-gray-800 bg-dark-bg text-center text-base">
+        <p class="text-gray-400 font-medium">
+            <span class="text-primary font-bold tracking-wide">@JavaScript PROJECT</span>
+            <span class="mx-2 text-gray-600">|</span>
+            MADE BY <span class="text-secondary font-extrabold">Ali Hyder@gmail.com</span>
+        </p>
+    </footer>
+
+    <script>
+        // --- 1. Get Even Numbers in an Array (Updated to return the list) ---
+        function getEvenNumbers(arr) {
+            let evenNumbers = [];
+            for (const number of arr) {
+                if (number % 2 === 0) {
+                    evenNumbers.push(number); // Collect the even number
+                }
+            }
+            return evenNumbers; // Return the array of even numbers
+        }
+
+        // --- 2. Remove Duplicates from an Array ---
+        function removeDuplicates(arr) {
+            return Array.from(new Set(arr));
+        }
+
+        // --- 3. Count Specific Rating (5-star ratings) ---
+        function countSpecificRating(ratings, targetRating) {
+            let count = 0;
+            for (const rating of ratings) {
+                if (rating === targetRating) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        // --- 4. Check Temperatures for Fever ---
+        function checkTemperaturesForFever(temperatures, feverThreshold = 100.4) {
+            return temperatures.map(temp => {
+                const status = temp > feverThreshold ? "Fever" : "Normal";
+                // Use distinct, high-contrast colors for status indicators
+                const statusColor = temp > feverThreshold ? "bg-red-800 text-red-200" : "bg-green-700 text-green-200";
+                
+                return `
+                    <div class="flex justify-between items-center py-2 px-4 rounded-lg bg-content-bg border border-gray-600">
+                        <span class="text-gray-300 font-medium">${temp.toFixed(1)}</span>
+                        <span class="px-3 py-1 text-xs font-semibold rounded-full ${statusColor}">
+                            &rarr; ${status}
+                        </span>
+                    </div>
+                `;
+            }).join(''); // Combine all result strings into a single HTML string
+        }
+        
+        // Helper function to create a standardized result card
+        function createCard(title, description, contentHtml) {
+            return `
+                <div class="bg-card-bg p-6 rounded-xl shadow-xl shadow-black/50 border border-gray-700 transition transform hover:scale-[1.005]">
+                    <h2 class="text-xl font-bold text-primary mb-2">${title}</h2>
+                    <p class="text-sm text-gray-400 mb-4">${description}</p>
+                    <div class="bg-gray-800 p-4 rounded-lg space-y-2 border border-gray-700">
+                        ${contentHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Custom Notification (Replaces alert()) ---
+        function showNotification(message) {
+            const box = document.getElementById('notification-box');
+            
+            // Set message and initial state (for transition)
+            box.innerHTML = message;
+            box.classList.remove('opacity-0', 'translate-y-[-100%]');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            // Automatically hide after 4 seconds
+            setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-[-100%]');
+            }, 4000);
+        }
+
+        // --- UPDATED: Function for Developer Contact with phone number ---
+        function showContact() {
+            showNotification(`
+                <span class="text-xl font-extrabold">📞 Developer Contact</span><br>
+                <span class="text-sm">Created By: Ali Hyder</span><br>
+                <span class="text-sm">Phone: 03493096884</span><br>
+                <span class="text-xs text-gray-800">This is a personal JavaScript project.</span>
+            `);
+        }
+
+        // --- NEW: Function to Download HTML ---
+        function downloadHtml() {
+            // Get the complete HTML content of the page
+            const htmlContent = document.documentElement.outerHTML;
+
+            // Create a Blob object from the HTML content
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+
+            // Create a temporary link element
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'data_analysis_dashboard.html'; // Set the download file name
+
+            // Append the link, trigger the click, and remove the link
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            showNotification('Download started! File: data_analysis_dashboard.html');
+        }
+
+
+        // --- Main execution function to display results ---
+        function runAnalysis(taskId) {
+            const resultsContainer = document.getElementById('results-container');
+            let sections = [];
+
+            // --- DATA ---
+            const arrayForEvens = [4, 7, 2, 9, 12, 1, 6];
+            const arrayWithDuplicates = [10, 20, 10, 30, 40, 20, 50, 40];
+            const rideRatings = [5, 4, 5, 3, 5, 4, 2];
+            const targetRating = 5;
+            const patientTemperatures = [98.4, 101.1, 99.0, 102.5, 100.1];
+
+            // 1. Even Count (Now shows the list of even numbers)
+            if (taskId === 1 || taskId === 'all') {
+                const evenNumbers = getEvenNumbers(arrayForEvens); // Get the list of even numbers
+                const evenCount = evenNumbers.length; // Calculate the count
+                
+                // --- Custom Notification Trigger ---
+                if (taskId === 1 || taskId === 'all') {
+                    showNotification(`Task 1 Successful: Found ${evenCount} even numbers!`);
+                }
+                
+                sections.push(createCard(
+                    "1. Filter & Count Even Numbers",
+                    `Input: [${arrayForEvens.join(', ')}]`,
+                    `
+                        <p class="text-gray-300 font-semibold mb-2">Even Numbers Found: <span class="text-secondary">[${evenNumbers.join(', ')}]</span></p>
+                        <p class="text-gray-300 font-semibold">Total Count: <span class="text-secondary">${evenCount}</span></p>
+                    `
+                ));
+            }
+
+            // 2. Remove Duplicates
+            if (taskId === 2 || taskId === 'all') {
+                const uniqueArray = removeDuplicates(arrayWithDuplicates);
+                sections.push(createCard(
+                    "2. Remove Duplicate Elements",
+                    `Input: [${arrayWithDuplicates.join(', ')}]`,
+                    `<p class="text-gray-300 font-semibold">Unique Array: <span class="text-secondary">[${uniqueArray.join(', ')}]</span></p>`
+                ));
+            }
+
+            // 3. Count 5-Star Ratings
+            if (taskId === 3 || taskId === 'all') {
+                const ratingCount = countSpecificRating(rideRatings, targetRating);
+                sections.push(createCard(
+                    "3. Count 5-Star Ratings",
+                    `Input Ratings: [${rideRatings.join(', ')}]`,
+                    `<p class="text-gray-300 font-semibold">5-star ratings = <span class="text-secondary">${ratingCount}</span></p>`
+                ));
+            }
+
+            // 4. Check Temperatures for Fever
+            if (taskId === 4 || taskId === 'all') {
+                const feverHtml = checkTemperaturesForFever(patientTemperatures);
+                sections.push(createCard(
+                    "4. Check Which Temperatures Indicate Fever (Threshold > 100.4\u00b0F)",
+                    `Input Temperatures: [${patientTemperatures.join(', ')}]`,
+                    feverHtml
+                ));
+            }
+            
+            // Inject selected content into the container
+            resultsContainer.innerHTML = sections.join('');
+            
+            // If no tasks were run, display a fallback message
+            if (sections.length === 0) {
+                 resultsContainer.innerHTML = `
+                    <div class="text-center p-10 bg-card-bg rounded-xl shadow-xl shadow-black/50 border border-gray-700 text-gray-400 font-medium">
+                        Click a button above to run a specific data analysis task!
+                    </div>
+                `;
+            }
+        }
+
+        // Run the analysis (start with Task 1 results) when the window is loaded, as requested
+        window.onload = () => runAnalysis(1);
+
+    </script>
+</body>
+</html>
